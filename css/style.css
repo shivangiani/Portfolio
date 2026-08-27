@@ -1,0 +1,232 @@
+:root {
+    --color-grey: #8b96a7;
+    --color-peach: #ffdde6;
+    --color-peach-light: #ef99b1;
+    --color-peach-dark: #f67499;
+    --color-purple: #fef2ff;
+    --color-purple-dark: #d5a7d9;
+    --font-display: "Anton", sans-serif;
+    --font-body: "Nunito", sans-serif;
+    --font-cursive: "cursive";
+    --menu-width: 60px;
+    --menu-item-width: 46px;
+    --menu-item-padding: 7px;
+    --menu-icon-width: 55%;
+    --menu-list-gap: 7px;
+    --menu-gap: 25px;
+    --menu-gap-mobile: 50px;
+    --page-padding-y: 125px;
+    --page-padding-y-sm: 100px;
+    --page-padding-x: 30px;
+    --about-padding-y: 125px;
+    --about-padding-y-sm: 70px;
+    --about-padding-x: 25px;
+    --about-content-width: 700px;
+}
+
+html{
+    cursor: url('data:image/svg+xml;utf8, <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512" height="16px" width="auto"> <path class="cursor_body" fill="%238b96a7"  d="M0 256L28.5 28c2-16 15.6-28 31.8-28H228.9c15 0 27.1 12.1 27.1 27.1c0 3.2-.6 6.5-1.7 9.5L208 160H347.3c20.2 0 36.7 16.4 36.7 36.7c0 7.4-2.2 14.6-6.4 20.7l-192.2 281c-5.9 8.6-15.6 13.7-25.9 13.7h-2.9c-15.7 0-28.5-12.8-28.5-28.5c0-2.3 .3-4.6 .9-6.9L176 288H32c-17.7 0-32-14.3-32-32z"/></svg>'), auto;
+}
+
+
+body{
+    background-color: var(--color-peach);
+    overflow-x: hidden ;
+    margin: 0px;
+    padding: 0px;
+}
+
+.header div{
+    margin:10px 10px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    align-content: center;
+    justify-content: space-between;
+}
+
+.navlogo{
+    height: 40px;
+    padding: 10px; 
+}
+
+.navlogo svg{
+    height:40px;
+    overflow: visible;
+}
+
+.heading{
+    font-family: var(--font-display);
+    color: var(--color-peach-light);
+    pointer-events: none;
+    margin: auto auto 0;
+    font-size: 10.25vw;
+    font-weight: 900;
+    display: inline-block;
+}
+
+.name-title{
+    padding-top: 14dvh;
+    text-align: center;
+    letter-spacing: -3px;
+    text-transform: uppercase;
+    line-height: 1;
+    position: relative;
+}
+
+
+.navlogo .eyeBrow-l {
+    transform-origin: 50% 50%;
+    transition: transform .25s .05s cubic-bezier(.175,.885,.32,1.275);
+}
+
+.navlogo .eyeBrow-r,.navlogo .eye-r {
+    transform-origin: 50% 50%;
+    transition: transform .25s .1s cubic-bezier(.175,.885,.32,1.275);
+}
+
+.navlogo .eye-r {
+    transform-origin: 50% 50%;
+    transition: transform .05s .15s cubic-bezier(.175,.885,.32,1.275);
+}
+
+.navlogo:hover .eyeBrow-l {
+    transform: translateY(-2rem) rotate(-6deg) scale(1.05);
+}
+
+.navlogo:hover .eyeBrow-r{
+    transform: translateY(-2rem) rotate(6deg) scale(1.1);
+}
+
+.navlogo:hover .eye-l, .navlogo:hover .eye-r {
+    transform: scale(1.05);
+}
+
+.navList {
+    pointer-events: all;
+    display: flex;
+    gap: 6.4rem;
+}
+
+.navmenu{
+    width:500px;
+}
+
+.navmenu ul{
+    display: flex;
+    flex-direction: row;
+    text-decoration: none;
+    list-style: none;
+    justify-content: space-around;
+    width:100%;
+    font-size: 18px;
+}
+
+.navmenu ul li a{
+    padding:10px;
+    text-decoration: none;
+    color: var(--color-peach-dark);
+}
+
+.active a{
+    /* font-family: var(--font-cursive); */
+    font-family: "agatha";
+    color: var(--color-grey)!important;
+    font-style: italic;
+    font-weight: 800;
+}
+
+.navmenu ul li:hover a{
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+/* Home WINDOW CSS */
+
+.canva{
+    width:500px;
+    position: absolute;
+    overflow: visible;
+    top:100px;
+    margin:10px;
+    justify-content: center;
+}
+
+#window{
+    position:absolute;
+    height:200px;
+    width: auto;
+    top:100px;
+}
+
+#desk{
+    position: relative;
+    height:200px;
+    top:250px;
+}
+
+
+
+#button{
+    border: none;
+    background:none;
+    cursor: pointer;
+    height:fit-content;
+    width:auto;
+}
+
+#lamp{
+    height:150px;
+    width:auto;
+    transform-origin: top center;
+    transition: transform 0.5s ease-out;
+}
+
+@keyframes oscillate {
+    0% { transform: rotate(-45deg); }
+    25% { transform: rotate(35deg); }
+    50% { transform: rotate(-25deg); }
+    75% { transform: rotate(15deg); }
+    100% { transform: rotate(0deg); }
+}
+
+/* Apply animation on hover */
+#lamp:hover {
+    transform-origin: top center;
+    animation: oscillate 5s ease-out;
+
+      transition: none; 
+}
+
+
+/* Bookshelf */
+
+.canva2{
+    width:300px;
+    position: absolute;
+    right:10px;
+    top:150px;
+    margin:10px;
+    justify-content: center;
+    overflow: visible;
+    
+}
+
+#artblock{
+    position: absolute;
+    height:150px;
+    width:auto;
+    right:205px;
+}
+
+#bookshelf{
+    position: absolute;
+    height:200px;
+    top:100px;
+    right:15px;
+}
+
+
+
+
+

@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <!-- <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-SgOJa3DmI69IUzQ2PVdRZhwQ+dy64/BUtbMJw1MZ8t5HZApcHrRKUc4W0kG879m7" crossorigin="anonymous"> -->
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/work.css">
+</head>
+
+<body>
+
+    <section class="header">
+        <div>
+            <div class="navlogo">
+                <a href="">
+                    <?xml version="1.0" encoding="UTF-8"?>
+                    <svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 351 254">
+                        <g id="Layer_3" data-name="Layer 3">
+                            <path fill="#f67499" id="Eye_1" class="eye-l"
+                                d="M0,58.09v187.81c0,4.47,4.49,8.09,10.04,8.09h143.92c5.54,0,10.04-3.62,10.04-8.09V58.09c0-4.47-4.49-8.09-10.04-8.09H10.04c-5.54,0-10.04,3.62-10.04,8.09ZM78.96,233.45h0c-4.07-2.7-4.57-7.41-1.12-10.58l35.05-32.21c4.19-3.85,2.43-9.7-3.53-11.76l-37.53-12.98c-6.04-2.09-7.74-8.04-3.4-11.87l57.09-50.43c3.57-3.15,9.78-3.5,13.92-.79l.14.09c4.12,2.7,4.63,7.44,1.14,10.63l-37.12,33.89c-4.14,3.78-2.53,9.55,3.28,11.69l36.53,13.52c5.84,2.16,7.43,7.96,3.23,11.74l-53.66,48.24c-3.57,3.21-9.86,3.57-14.02.81Z" />
+                            <path fill="#f67499" id="Eye_2" data-name="Eye_2" class="eye-r"
+                                d="M187,58.09v187.81c0,4.47,4.49,8.09,10.04,8.09h143.92c5.54,0,10.04-3.62,10.04-8.09V58.09c0-4.47-4.49-8.09-10.04-8.09h-143.92c-5.54,0-10.04,3.62-10.04,8.09ZM265.96,233.45h0c-4.07-2.7-4.57-7.41-1.12-10.58l35.05-32.21c4.19-3.85,2.43-9.7-3.53-11.76l-37.53-12.98c-6.04-2.09-7.74-8.04-3.4-11.87l57.09-50.43c3.57-3.15,9.78-3.5,13.92-.79l.14.09c4.12,2.7,4.63,7.44,1.14,10.63l-37.12,33.89c-4.14,3.78-2.53,9.55,3.28,11.69l36.53,13.52c5.84,2.16,7.43,7.96,3.23,11.74l-53.66,48.24c-3.57,3.21-9.86,3.57-14.02.81Z" />
+                            <rect fill="#f67499" id="EyeBrow_1" class="eyeBrow-l" x="0" width="164" height="37" rx="10"
+                                ry="10" />
+                            <rect fill="#f67499" id="EyeBrow_2" class="eyeBrow-r" x="187" width="164" height="37"
+                                rx="10" ry="10" />
+                        </g>
+                    </svg>
+                </a>
+            </div>
+
+            <div class="navmenu">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li class="active"><a href="/html/work.html">Work</a></li>
+                    <li><a href="/html/art.html">Art</a></li>
+                    <li><a href="/html/about.html">About Me</a></li>
+                </ul>
+            </div>
+        </div>
+        <nav>
+
+        </nav>
+    </section>
+
+
+
+    <div class="tabs">
+        <div class="canva">
+            <object type="image/svg+xml" data="/img/work_hang.svg" value="0" id="work_tab"></object>
+        </div>
+        <div class="tab-buttons">
+            <button class="tab-button active" id="tab-button-ux" onclick="switchTab('ux', this)">UX/UI Design</button>
+            <button class="tab-button" id="tab-button-dev" onclick="switchTab('web',this)">Web Development</button>
+            <button class="tab-button" id="tab-button-graphic" onclick="switchTab('graphic',this)">Graphic Design</button>
+        </div>
+
+        <div id="tab-ux" class="tab-pane active">
+
+            <div class="work-card featured">
+                <div class="work-hero">
+                    <div class="work-hero-text full-width">
+                        <p class="eyebrow">✦ Case Studies &middot; Design &middot; Development</p>
+                        <h1>Projects <br>@<br><span>UNO MINDA</span> </h1>
+                    </div>
+                </div>
+            </div>
+
+            <div class="work-card pa" onclick="openModal('qpr')">
+                <div class="card-thumb">
+                    <div class="card-thumb-placeholder" style="background:linear-gradient(135deg,#fef2ff,#d5a7d9)">📊
+                    </div>
+                </div>
+                <div class="card-meta">
+                    <p class="card-category">Manufacturing Module · Reporting Tool</p>
+                    <h3 class="card-title">QPR — Quality Problem Reporting</h3>
+                    <p class="card-desc">Adress the batch issues in Product Sent to customers. 
+                        Allowing Customers or Internal Teams to report and track quality issues in real-time. And Making </p>
+                    <div class="card-tools"><span class="tool-pill">Figma</span><span class="tool-pill">Dashboard
+                            UX</span><span class="tool-pill">Data Viz</span></div>
+                </div>
+            </div>
+
+            <div class="work-card ya" onclick="openModal('ecn')">
+                <div class="card-thumb">
+                    <div class="card-thumb-placeholder" style="background:linear-gradient(135deg,#fff4e0,#f0b429)">🔧
+                    </div>
+                </div>
+                <div class="card-meta">
+                    <p class="card-category">Process UX · Change Management</p>
+                    <h3 class="card-title">ECN / PCN — Engineering Change Notices</h3>
+                    <p class="card-desc">Turned a 7-approver email chain into a clean digital workflow — real-time
+                        status tracking, automated notifications, and an auditable change history for engineering and
+                        process change notices.</p>
+                    <div class="card-tools"><span class="tool-pill">Figma</span><span class="tool-pill">Workflow
+                            Design</span><span class="tool-pill">Wireframing</span></div>
+                </div>
+            </div>
+
+            <div class="work-card ba" onclick="openModal('battery')">
+                <div class="card-thumb">
+                    <div class="card-thumb-placeholder" style="background:linear-gradient(135deg,#e8f4ff,#7ab3e0)">🔋
+                    </div>
+                </div>
+                <div class="card-meta">
+                    <p class="card-category">Product UX · After Market Portal</p>
+                    <h3 class="card-title">Battery Portal — After Market</h3>
+                    <p class="card-desc">Self-serve dealer portal for the automotive aftermarket battery segment —
+                        inventory lookup, warranty claims, and reordering, replacing phone calls and WhatsApp with a
+                        clean mobile-first experience.</p>
+                    <div class="card-tools"><span class="tool-pill">Figma</span><span class="tool-pill">UX
+                            Research</span><span class="tool-pill">Mobile First</span></div>
+                </div>
+            </div>
+
+            <div class="work-card" onclick="openModal('guesthouse')">
+                <div class="card-thumb">
+                    <div class="card-thumb-placeholder" style="background:linear-gradient(135deg,#ffdde6,#ef99b1)">🏨
+                    </div>
+                </div>
+                <div class="card-meta">
+                    <p class="card-category">Enterprise UX · Booking System</p>
+                    <h3 class="card-title">Guest House Booking & Travel Request</h3>
+                    <p class="card-desc">Unified travel management system for corporate employees — accommodation
+                        booking, approval routing, and expense summaries in one flow. Cut resolution time from 2 days to
+                        4 hours.</p>
+                    <div class="card-tools"><span class="tool-pill">Figma</span><span class="tool-pill">Form
+                            UX</span><span class="tool-pill">Prototyping</span></div>
+                </div>
+            </div>
+            <div class="work-card ga" onclick="openModal('mobile')">
+                <div class="card-thumb">
+                    <div class="card-thumb-placeholder" style="background:linear-gradient(135deg,#f0f1f2,#c8cdd5)">📱
+                    </div>
+                </div>
+                <div class="card-meta">
+                    <p class="card-category">Mobile UX · App Redesign</p>
+                    <h3 class="card-title">Mobile App Redesign</h3>
+                    <p class="card-desc">Heuristic audit, user interviews, and full navigation architecture rebuild —
+                        reduced average time-on-task for the core flow by 52% and significantly improved first-session
+                        retention.</p>
+                    <div class="card-tools"><span class="tool-pill">Figma</span><span class="tool-pill">Heuristic
+                            Audit</span><span class="tool-pill">Usability Testing</span></div>
+                </div>
+            </div>
+            <div class="work-card gra" onclick="openModal('fsdc')">
+                <div class="card-thumb">
+                    <div class="card-thumb-placeholder" style="background:linear-gradient(135deg,#e8fff0,#7bc67e)">🏭
+                    </div>
+                </div>
+                <div class="card-meta">
+                    <p class="card-category">Manpower UX · Skill Development System</p>
+                    <h3 class="card-title">FSDC: Functional Skill Development Card</h3>
+                    <p class="card-desc">Designed a centralized skill tracking system to bridge the gap between employee growth and organizational needs — enabling employees to understand, track, and improve their functional competencies in a structured way.</p>
+                    <div class="card-tools"><span class="tool-pill">Figma</span><span class="tool-pill">Data
+                            Viz</span><span class="tool-pill">UX Stratergy</span></div>
+                </div>
+            </div>
+            <div class="work-card featured pa" onclick="openModal('fitness')">
+                <div class="card-thumb">
+                    <div class="card-thumb-placeholder" style="background:linear-gradient(135deg,#fef2ff,#d5a7d9)">
+                        🏋️‍♀️</div>
+                </div>
+                <div class="card-meta">
+                    <p class="card-category">Consumer UX · Women's Health · India Market</p>
+                    <h3 class="card-title">Indian Fitness App for Women</h3>
+                    <p class="card-desc">14 user interviews across 3 cities. The result: culturally tuned workout
+                        routines, regional meal tracking, cycle-synced recommendations, and a community space built
+                        around encouragement — not judgment. Research-first, India-specific, women-forward.</p>
+                    <div class="card-tools"><span class="tool-pill">Figma</span><span class="tool-pill">UX
+                            Research</span><span class="tool-pill">Personas</span><span class="tool-pill">Journey
+                            Mapping</span><span class="tool-pill">Prototyping</span></div>
+                </div>
+            </div>
+            
+
+        </div>
+
+        <div id="tab-web" class="tab-pane">
+
+        </div>
+
+        <div id="tab-graphic" class="tab-pane">
+
+             <div class="work-card featured">
+                <div class="work-hero">
+                    <div class="work-hero-text full-width">
+                        <p class="eyebrow">✦ Case Studies &middot; Brand Design </p>
+                        <h1>Projects <br>for<br><span>People</span> </h1>
+                    </div>
+                </div>
+            </div>
+
+            <div class="work-card ba" onclick="openModal('vshiptit')">
+                <div class="card-thumb">
+                    <img class="card-thumb-placeholder" src="../img/wrk_img/uximg/VShipIt.png">
+                </div>
+                <div class="card-meta">
+                    <p class="card-category"></p>
+                    <h3 class="card-title"> Brand Design — Logistic Company</h3>
+                    <p class="card-desc">Designed the Brand Identity for a logistics company, including logo, color palette, typography, and brand guidelines. 
+                        The new visual identity helped the company establish a strong and cohesive brand presence in the market, enhancing recognition and customer trust.</p>
+                    <div class="card-tools"><span class="tool-pill">Illustrator</span>
+                        <span class="tool-pill">Brand Design</span><span class="tool-pill">Logo Design</span><span
+                            class="tool-pill">Canva</span></div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="marquee-wrap">
+        <div class="marquee-track" id="marquee">
+            <span>HR Tool PMS</span><span class="dot">✦</span><span>Battery Portal</span><span
+                class="dot">✦</span><span>Smart Factory</span><span class="dot">✦</span><span>ECN PCN</span><span
+                class="dot">✦</span><span>Women's Fitness App</span><span class="dot">✦</span><span>AI
+                Dashboard</span><span class="dot">✦</span><span>Guest House Booking</span><span
+                class="dot">✦</span><span>EMS Dashboard</span><span class="dot">✦</span><span>Investor MOM</span><span
+                class="dot">✦</span><span>Plant Banners</span><span class="dot">✦</span><span>QPR Reporting</span><span
+                class="dot">✦</span><span>Mobile Redesign</span><span class="dot">✦</span><span>HR Tool PMS</span><span
+                class="dot">✦</span><span>Battery Portal</span><span class="dot">✦</span><span>Smart Factory</span><span
+                class="dot">✦</span><span>ECN PCN</span><span class="dot">✦</span><span>Women's Fitness App</span><span
+                class="dot">✦</span><span>AI Dashboard</span><span class="dot">✦</span><span>Guest House
+                Booking</span><span class="dot">✦</span><span>EMS Dashboard</span><span
+                class="dot">✦</span><span>Investor MOM</span><span class="dot">✦</span><span>Plant Banners</span><span
+                class="dot">✦</span><span>QPR Reporting</span><span class="dot">✦</span><span>Mobile
+                Redesign</span><span class="dot">✦</span>
+        </div>
+    </div>
+
+    <!-- MODAL -->
+    <div class="modal-overlay" id="modal-overlay" onclick="handleOverlayClick(event)">
+        <div class="modal-box">
+            <div class="modal-close"><button onclick="closeModal()">&times;</button></div>
+            <div class="modal-content" id="modal-content"></div>
+        </div>
+    </div>
+
+
+    <script src="/js/work.js"></script>
+    <script>
+        function switchTab(id, btn) {
+            console.log('yes')
+            document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+            var abc = document.querySelectorAll('.tab-button').forEach(b => b.classList.remove('active'));
+            console.log(abc);
+            document.getElementById('tab-' + id).classList.add('active');
+            btn.classList.add('active');
+        }
+    </script>
+
+</body>
+
+</html>

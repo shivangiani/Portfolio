@@ -1,0 +1,13 @@
+{
+	"folders": [
+		{
+			"path": ".."
+		},
+		{
+			"path": "../../PD 2"
+		}
+	],
+	"settings": {
+		"liveServer.settings.multiRootWorkspaceName": "PD"
+	}
+}

@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Work — Shivangi Singh</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+        :root {
+            --peach: #ffdde6;
+            --peach-light: #ef99b1;
+            --peach-dark: #f67499;
+            --purple: #fef2ff;
+            --purple-dark: #d5a7d9;
+            --grey: #8b96a7;
+            --ink: #2d2d2d;
+            --ink-soft: #666;
+            --font-display: "Anton", sans-serif;
+            --font-body: "Nunito", sans-serif;
+        }
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        body { background-color: var(--peach); font-family: var(--font-body); overflow-x: hidden; color: var(--ink); }
+
+        .work-hero { max-width:1200px; margin:0 auto; padding:60px 40px 20px; display:flex; align-items:flex-end; justify-content:space-between; gap:20px; animation:fadeUp .6s ease both; }
+        @keyframes fadeUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+        .work-hero-text .eyebrow { font-size:11px; font-weight:800; letter-spacing:3px; text-transform:uppercase; color:var(--peach-dark); margin-bottom:8px; }
+        .work-hero-text h1 { font-family:var(--font-display); font-size:clamp(52px,9vw,110px); line-height:.9; text-transform:uppercase; color:var(--peach-light); letter-spacing:-1px; }
+        .work-hero-text h1 span { color:var(--peach-dark); display:block; }
+        .work-hero-count { text-align:right; padding-bottom:8px; }
+        .work-hero-count .big-num { font-family:var(--font-display); font-size:80px; line-height:1; color:white; opacity:.5; }
+        .work-hero-count p { font-size:12px; font-weight:800; letter-spacing:2px; text-transform:uppercase; color:var(--peach-dark); }
+
+        .marquee-wrap { overflow:hidden; background:var(--peach-dark); padding:10px 0; margin:28px 0 0; }
+        .marquee-track { display:flex; animation:marquee 30s linear infinite; white-space:nowrap; }
+        .marquee-track span { font-family:var(--font-display); font-size:14px; letter-spacing:3px; text-transform:uppercase; color:white; padding:0 26px; opacity:.85; }
+        .marquee-track span.dot { opacity:.3; padding:0; }
+        @keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+        .tabs-section { max-width:1200px; margin:0 auto; padding:48px 40px 60px; }
+        .tab-nav { display:flex; gap:12px; margin-bottom:48px; flex-wrap:wrap; }
+        .tab-btn { font-family:var(--font-display); font-size:13px; letter-spacing:2px; text-transform:uppercase; padding:11px 22px; border-radius:50px; border:2.5px solid var(--peach-dark); background:transparent; color:var(--peach-dark); cursor:pointer; transition:all .25s ease; position:relative; overflow:hidden; }
+        .tab-btn::before { content:''; position:absolute; inset:0; background:var(--peach-dark); transform:translateY(100%); transition:transform .25s ease; z-index:0; }
+        .tab-btn span { position:relative; z-index:1; }
+        .tab-btn:hover::before, .tab-btn.active::before { transform:translateY(0); }
+        .tab-btn:hover, .tab-btn.active { color:white; }
+        .tag-count { display:inline-flex; align-items:center; justify-content:center; width:20px; height:20px; border-radius:50%; background:rgba(255,255,255,.25); font-size:11px; font-family:var(--font-body); font-weight:800; margin-left:6px; }
+
+        .tab-pane { display:none; }
+        .tab-pane.active { display:grid; grid-template-columns:repeat(auto-fill, minmax(290px,1fr)); gap:24px; animation:fadeUp .4s ease both; }
+
+        .work-card { background:white; border-radius:24px; overflow:hidden; cursor:pointer; position:relative; box-shadow:0 4px 20px rgba(246,116,153,.1); transition:transform .3s ease, box-shadow .3s ease; }
+        .work-card:hover { transform:translateY(-8px) rotate(-0.4deg); box-shadow:0 20px 48px rgba(246,116,153,.22); }
+        .work-card::before { content:''; position:absolute; top:0;left:0;right:0; height:4px; background:var(--peach-dark); z-index:2; }
+        .work-card.pa::before { background:var(--purple-dark); }
+        .work-card.ga::before { background:var(--grey); }
+        .work-card.gra::before { background:#7bc67e; }
+        .work-card.ba::before  { background:#7ab3e0; }
+        .work-card.ya::before  { background:#f0b429; }
+        .work-card.featured { grid-column:span 2; }
+
+        .card-thumb { width:100%; height:190px; overflow:hidden; position:relative; background:var(--peach); }
+        .work-card.featured .card-thumb { height:260px; }
+        .card-thumb-placeholder { width:100%; height:100%; display:flex; align-items:center; justify-content:center; font-size:52px; }
+        .card-thumb::after { content:'View ↗'; position:absolute; inset:0; background:rgba(246,116,153,.88); display:flex; align-items:center; justify-content:center; font-family:var(--font-display); font-size:18px; letter-spacing:2px; text-transform:uppercase; color:white; opacity:0; transition:opacity .3s ease; }
+        .work-card.pa .card-thumb::after  { background:rgba(213,167,217,.9); }
+        .work-card.ga .card-thumb::after  { background:rgba(139,150,167,.9); }
+        .work-card.gra .card-thumb::after { background:rgba(123,198,126,.9); }
+        .work-card.ba .card-thumb::after  { background:rgba(122,179,224,.9); }
+        .work-card.ya .card-thumb::after  { background:rgba(240,180,41,.9); }
+        .work-card:hover .card-thumb::after { opacity:1; }
+
+        .card-meta { padding:18px 20px 20px; }
+        .card-category { font-size:10px; font-weight:800; letter-spacing:2.5px; text-transform:uppercase; color:var(--peach-dark); margin-bottom:5px; }
+        .work-card.pa .card-category  { color:var(--purple-dark); }
+        .work-card.ga .card-category  { color:var(--grey); }
+        .work-card.gra .card-category { color:#5aaa5e; }
+        .work-card.ba .card-category  { color:#4e8aba; }
+        .work-card.ya .card-category  { color:#c88800; }
+        .card-title { font-family:var(--font-display); font-size:19px; color:var(--ink); margin-bottom:7px; line-height:1.1; text-transform:uppercase; }
+        .card-desc { font-size:13px; line-height:1.65; color:var(--ink-soft); margin-bottom:13px; }
+        .card-tools { display:flex; gap:6px; flex-wrap:wrap; }
+        .tool-pill { font-size:11px; font-weight:700; padding:4px 11px; border-radius:50px; background:var(--peach); color:var(--peach-dark); }
+        .work-card.pa .tool-pill  { background:var(--purple); color:var(--purple-dark); }
+        .work-card.ga .tool-pill  { background:#f0f1f2; color:var(--grey); }
+        .work-card.gra .tool-pill { background:#edf7ee; color:#5aaa5e; }
+        .work-card.ba .tool-pill  { background:#eef4fb; color:#4e8aba; }
+        .work-card.ya .tool-pill  { background:#fff8e0; color:#c88800; }
+
+        /* NZ Section */
+        .nz-outer { background:white; margin:0 0 0; padding:80px 0; }
+        .nz-inner { max-width:1200px; margin:0 auto; padding:0 40px; }
+        .nz-header { margin-bottom:40px; }
+        .nz-header .eyebrow { font-size:11px; font-weight:800; letter-spacing:3px; text-transform:uppercase; color:var(--peach-dark); margin-bottom:8px; }
+        .nz-header h2 { font-family:var(--font-display); font-size:clamp(30px,5vw,56px); text-transform:uppercase; color:var(--ink); line-height:.95; }
+        .nz-header h2 em { font-style:normal; color:var(--peach-dark); }
+        .nz-header p { font-size:15px; color:var(--ink-soft); line-height:1.75; max-width:640px; margin-top:14px; }
+        .nz-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(280px,1fr)); gap:20px; }
+        .nz-card { border-radius:20px; padding:24px; background:var(--peach); border-left:5px solid var(--peach-dark); opacity:0; transform:translateY(16px); transition:opacity .5s ease, transform .5s ease, box-shadow .25s ease; }
+        .nz-card:hover { transform:translateY(-4px); box-shadow:0 12px 32px rgba(246,116,153,.18); }
+        .nz-card.visible { opacity:1; transform:translateY(0); }
+        .nz-card.c-purple { background:var(--purple); border-left-color:var(--purple-dark); }
+        .nz-card.c-green  { background:#edf7ee; border-left-color:#7bc67e; }
+        .nz-card.c-blue   { background:#eef4fb; border-left-color:#7ab3e0; }
+        .nz-card.c-yellow { background:#fff8e0; border-left-color:#f0b429; }
+        .nz-icon-row { display:flex; align-items:center; gap:12px; margin-bottom:12px; }
+        .nz-emoji { font-size:28px; }
+        .nz-card-titles { flex:1; }
+        .nz-sector { font-size:10px; font-weight:800; letter-spacing:2px; text-transform:uppercase; color:var(--peach-dark); }
+        .nz-card.c-purple .nz-sector { color:var(--purple-dark); }
+        .nz-card.c-green  .nz-sector { color:#5aaa5e; }
+        .nz-card.c-blue   .nz-sector { color:#4e8aba; }
+        .nz-card.c-yellow .nz-sector { color:#c88800; }
+        .nz-card h4 { font-family:var(--font-display); font-size:16px; text-transform:uppercase; color:var(--ink); }
+        .nz-card p { font-size:13px; line-height:1.7; color:var(--ink-soft); margin-bottom:12px; }
+        .nz-suggest { font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:1px; color:var(--ink); margin-bottom:8px; }
+        .nz-tags { display:flex; gap:6px; flex-wrap:wrap; }
+        .nz-tag { font-size:11px; font-weight:700; padding:4px 10px; border-radius:50px; background:rgba(255,255,255,.7); color:var(--peach-dark); }
+        .nz-card.c-purple .nz-tag { color:var(--purple-dark); }
+        .nz-card.c-green  .nz-tag { color:#5aaa5e; }
+        .nz-card.c-blue   .nz-tag { color:#4e8aba; }
+        .nz-card.c-yellow .nz-tag { color:#c88800; }
+
+        /* Modal */
+        .modal-overlay { position:fixed; inset:0; background:rgba(45,45,45,.72); backdrop-filter:blur(6px); z-index:1000; display:none; align-items:center; justify-content:center; padding:20px; }
+        .modal-overlay.open { display:flex; animation:fadeIn .2s ease both; }
+        @keyframes fadeIn { from{opacity:0} to{opacity:1} }
+        .modal-box { background:white; border-radius:28px; width:100%; max-width:800px; max-height:90vh; overflow-y:auto; scrollbar-width:thin; animation:slideUp .3s ease both; }
+        @keyframes slideUp { from{opacity:0;transform:translateY(28px)} to{opacity:1;transform:translateY(0)} }
+        .modal-close { position:sticky; top:0; z-index:10; display:flex; justify-content:flex-end; padding:16px 20px 0; background:white; border-radius:28px 28px 0 0; }
+        .modal-close button { width:40px; height:40px; border-radius:50%; border:none; background:var(--peach-dark); color:white; font-size:22px; cursor:pointer; transition:transform .2s, background .2s; }
+        .modal-close button:hover { transform:rotate(90deg); background:var(--ink); }
+        .modal-content { padding:4px 32px 40px; }
+        .modal-placeholder { height:200px; border-radius:16px; margin-bottom:20px; display:flex; align-items:center; justify-content:center; font-size:80px; }
+        .modal-content h2 { font-family:var(--font-display); font-size:30px; text-transform:uppercase; color:var(--ink); margin-bottom:6px; }
+        .modal-cat { font-size:11px; font-weight:800; letter-spacing:2px; text-transform:uppercase; color:var(--peach-dark); margin-bottom:14px; }
+        .modal-content p { font-size:15px; line-height:1.8; color:var(--ink-soft); }
+        .modal-pills { display:flex; flex-wrap:wrap; gap:8px; margin-top:18px; }
+        .modal-pill { font-size:12px; font-weight:700; padding:5px 14px; border-radius:50px; background:var(--peach); color:var(--peach-dark); }
+
+        @media(max-width:768px){
+            .work-hero { flex-direction:column; align-items:flex-start; padding:40px 24px 20px; }
+            .tabs-section { padding:32px 20px 60px; }
+            .tab-pane.active { grid-template-columns:1fr; }
+            .work-card.featured { grid-column:span 1; }
+            .nz-inner { padding:0 20px; }
+            .work-hero-count { text-align:left; }
+        }
+    </style>
+</head>
+<body>
+
+<section class="header">
+    <div>
+        <div class="navlogo">
+            <a href="">
+                <svg id="Layer_1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 351 254">
+                    <g><path fill="#f67499" class="eye-l" d="M0,58.09v187.81c0,4.47,4.49,8.09,10.04,8.09h143.92c5.54,0,10.04-3.62,10.04-8.09V58.09c0-4.47-4.49-8.09-10.04-8.09H10.04c-5.54,0-10.04,3.62-10.04,8.09ZM78.96,233.45h0c-4.07-2.7-4.57-7.41-1.12-10.58l35.05-32.21c4.19-3.85,2.43-9.7-3.53-11.76l-37.53-12.98c-6.04-2.09-7.74-8.04-3.4-11.87l57.09-50.43c3.57-3.15,9.78-3.5,13.92-.79l.14.09c4.12,2.7,4.63,7.44,1.14,10.63l-37.12,33.89c-4.14,3.78-2.53,9.55,3.28,11.69l36.53,13.52c5.84,2.16,7.43,7.96,3.23,11.74l-53.66,48.24c-3.57,3.21-9.86,3.57-14.02.81Z"/>
+                    <path fill="#f67499" class="eye-r" d="M187,58.09v187.81c0,4.47,4.49,8.09,10.04,8.09h143.92c5.54,0,10.04-3.62,10.04-8.09V58.09c0-4.47-4.49-8.09-10.04-8.09h-143.92c-5.54,0-10.04,3.62-10.04,8.09ZM265.96,233.45h0c-4.07-2.7-4.57-7.41-1.12-10.58l35.05-32.21c4.19-3.85,2.43-9.7-3.53-11.76l-37.53-12.98c-6.04-2.09-7.74-8.04-3.4-11.87l57.09-50.43c3.57-3.15,9.78-3.5,13.92-.79l.14.09c4.12,2.7,4.63,7.44,1.14,10.63l-37.12,33.89c-4.14,3.78-2.53,9.55,3.28,11.69l36.53,13.52c5.84,2.16,7.43,7.96,3.23,11.74l-53.66,48.24c-3.57,3.21-9.86,3.57-14.02.81Z"/>
+                    <rect fill="#f67499" class="eyeBrow-l" x="0" width="164" height="37" rx="10" ry="10"/>
+                    <rect fill="#f67499" class="eyeBrow-r" x="187" width="164" height="37" rx="10" ry="10"/></g>
+                </svg>
+            </a>
+        </div>
+        <div class="navmenu">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li class="active"><a href="/html/work.html">Work</a></li>
+                <li><a href="/html/art.html">Art</a></li>
+                <li><a href="/html/about.html">About Me</a></li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<div class="work-hero">
+    <div class="work-hero-text">
+        <p class="eyebrow">✦ Case Studies &middot; Design &middot; Development</p>
+        <h1>My<br><span>Work</span></h1>
+    </div>
+    <div class="work-hero-count">
+        <div class="big-num">15+</div>
+        <p>Projects completed</p>
+    </div>
+</div>
+
+
+
+<section class="tabs-section">
+
+    <nav class="tab-nav">
+        <button class="tab-btn active" onclick="switchTab('ux',this)"><span>UX / UI Design<span class="tag-count">8</span></span></button>
+        <button class="tab-btn" onclick="switchTab('web',this)"><span>Web Development<span class="tag-count">4</span></span></button>
+        <button class="tab-btn" onclick="switchTab('graphic',this)"><span>Graphic Design<span class="tag-count">3</span></span></button>
+    </nav>
+
+    <!-- UX -->
+    <div class="tab-pane active" id="tab-ux">
+        <div class="work-card featured" onclick="openModal('pms')">
+            <div class="card-thumb"><div class="card-thumb-placeholder" style="background:linear-gradient(135deg,#ffdde6,#f67499)">👥</div></div>
+            <div class="card-meta">
+                <p class="card-category">Enterprise UX · HR Tool · Uno Minda</p>
+                <h3 class="card-title">HR Tool — Performance Management System</h3>
+                <p class="card-desc">Redesigned the end-to-end performance review process for a large automotive enterprise. Transparent progress tracking, simplified goal-setting, and a dashboard that collapsed a 3-week appraisal cycle into under 5 days.</p>
+                <div class="card-tools"><span class="tool-pill">Figma</span><span class="tool-pill">UX Research</span><span class="tool-pill">User Flows</span><span class="tool-pill">Prototyping</span></div>
+            </div>
+        </div>
+        <div class="work-card pa" onclick="openModal('qpr')">
+            <div class="card-thumb"><div class="card-thumb-placeholder" style="background:linear-gradient(135deg,#fef2ff,#d5a7d9)">📊</div></div>
+            <div class="card-meta">
+                <p class="card-category">Data UX · Reporting Tool</p>
+                <h3 class="card-title">QPR — Quality Performance Reporting</h3>
+                <p class="card-desc">Replaced cluttered Excel exports with a live, filterable dashboard for quality engineers — surfacing defect rates, corrective actions, and supplier KPIs at a glance.</p>
+                <div class="card-tools"><span class="tool-pill">Figma</span><span class="tool-pill">Dashboard UX</span><span class="tool-pill">Data Viz</span></div>
+            </div>
+        </div>
+        <div class="work-card ya" onclick="openModal('ecn')">
+            <div class="card-thumb"><div class="card-thumb-placeholder" style="background:linear-gradient(135deg,#fff4e0,#f0b429)">🔧</div></div>
+            <div class="card-meta">
+                <p class="card-category">Process UX · Change Management</p>
+                <h3 class="card-title">ECN / PCN — Engineering Change Notices</h3>
+                <p class="card-desc">Turned a 7-approver email chain into a clean digital workflow — real-time status tracking, automated notifications, and an auditable change history for engineering and process change notices.</p>
+                <div class="card-tools"><span class="tool-pill">Figma</span><span class="tool-pill">Workflow Design</span><span class="tool-pill">Wireframing</span></div>
+            </div>
+        </div>
+        <div class="work-card ba" onclick="openModal('battery')">
+            <div class="card-thumb"><div class="card-thumb-placeholder" style="background:linear-gradient(135deg,#e8f4ff,#7ab3e0)">🔋</div></div>
+            <div class="card-meta">
+                <p class="card-category">Product UX · After Market Portal</p>
+                <h3 class="card-title">Battery Portal — After Market</h3>
+                <p class="card-desc">Self-serve dealer portal for the automotive aftermarket battery segment — inventory lookup, warranty claims, and reordering, replacing phone calls and WhatsApp with a clean mobile-first experience.</p>
+                <div class="card-tools"><span class="tool-pill">Figma</span><span class="tool-pill">UX Research</span><span class="tool-pill">Mobile First</span></div>
+            </div>
+        </div>
+        <div class="work-card" onclick="openModal('guesthouse')">
+            <div class="card-thumb"><div class="card-thumb-placeholder" style="background:linear-gradient(135deg,#ffdde6,#ef99b1)">🏨</div></div>
+            <div class="card-meta">
+                <p class="card-category">Enterprise UX · Booking System</p>
+                <h3 class="card-title">Guest House Booking & Travel Request</h3>
+                <p class="card-desc">Unified travel management system for corporate employees — accommodation booking, approval routing, and expense summaries in one flow. Cut resolution time from 2 days to 4 hours.</p>
+                <div class="card-tools"><span class="tool-pill">Figma</span><span class="tool-pill">Form UX</span><span class="tool-pill">Prototyping</span></div>
+            </div>
+        </div>
+        <div class="work-card ga" onclick="openModal('mobile')">
+            <div class="card-thumb"><div class="card-thumb-placeholder" style="background:linear-gradient(135deg,#f0f1f2,#c8cdd5)">📱</div></div>
+            <div class="card-meta">
+                <p class="card-category">Mobile UX · App Redesign</p>
+                <h3 class="card-title">Mobile App Redesign</h3>
+                <p class="card-desc">Heuristic audit, user interviews, and full navigation architecture rebuild — reduced average time-on-task for the core flow by 52% and significantly improved first-session retention.</p>
+                <div class="card-tools"><span class="tool-pill">Figma</span><span class="tool-pill">Heuristic Audit</span><span class="tool-pill">Usability Testing</span></div>
+            </div>
+        </div>
+        <div class="work-card featured pa" onclick="openModal('fitness')">
+            <div class="card-thumb"><div class="card-thumb-placeholder" style="background:linear-gradient(135deg,#fef2ff,#d5a7d9)">🏋️‍♀️</div></div>
+            <div class="card-meta">
+                <p class="card-category">Consumer UX · Women's Health · India Market</p>
+                <h3 class="card-title">Indian Fitness App for Women</h3>
+                <p class="card-desc">14 user interviews across 3 cities. The result: culturally tuned workout routines, regional meal tracking, cycle-synced recommendations, and a community space built around encouragement — not judgment. Research-first, India-specific, women-forward.</p>
+                <div class="card-tools"><span class="tool-pill">Figma</span><span class="tool-pill">UX Research</span><span class="tool-pill">Personas</span><span class="tool-pill">Journey Mapping</span><span class="tool-pill">Prototyping</span></div>
+            </div>
+        </div>
+        <div class="work-card gra" onclick="openModal('smart_factory')">
+            <div class="card-thumb"><div class="card-thumb-placeholder" style="background:linear-gradient(135deg,#e8fff0,#7bc67e)">🏭</div></div>
+            <div class="card-meta">
+                <p class="card-category">Industrial UX · IoT Dashboard</p>
+                <h3 class="card-title">Smart Factory Dashboard</h3>
+                <p class="card-desc">60+ data points on one screen with no hierarchy — redesigned with progressive disclosure and severity colour-coding. Critical alert detection time dropped from 90 seconds to under 15.</p>
+                <div class="card-tools"><span class="tool-pill">Figma</span><span class="tool-pill">Data Viz</span><span class="tool-pill">Usability Testing</span></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- WEB DEV -->
+    <div class="tab-pane" id="tab-web">
+        <div class="work-card featured ba" onclick="openModal('ai_minda')">
+            <div class="card-thumb"><div class="card-thumb-placeholder" style="background:linear-gradient(135deg,#eef4fb,#7ab3e0)">🤖</div></div>
+            <div class="card-meta">
+                <p class="card-category">Web Development · AI Integration · Uno Minda</p>
+                <h3 class="card-title">AI for Uno Minda</h3>
+                <p class="card-desc">Built an AI-assisted internal tool using HTML, CSS and JS — with AI as a coding collaborator throughout. Features: predictive maintenance alerts, quality report auto-summaries, and natural language search across product documentation. This project showcases the "designer who builds" skill set NZ employers ask for by name.</p>
+                <div class="card-tools"><span class="tool-pill">HTML</span><span class="tool-pill">CSS</span><span class="tool-pill">JavaScript</span><span class="tool-pill">AI-Assisted Dev</span><span class="tool-pill">Figma</span></div>
+            </div>
+        </div>
+        <div class="work-card" onclick="openModal('ems_dash')">
+            <div class="card-thumb"><div class="card-thumb-placeholder" style="background:linear-gradient(135deg,#ffdde6,#f67499)">⚡</div></div>
+            <div class="card-meta">
+                <p class="card-category">Web Development · Energy Monitoring</p>
+                <h3 class="card-title">EMS Dashboard</h3>
+                <p class="card-desc">Live Energy Monitoring System dashboard built from scratch in vanilla JS. Real-time animated charts, per-unit consumption breakdowns, anomaly highlighting, and CSV export — responsive from factory monitor to mobile.</p>
+                <div class="card-tools"><span class="tool-pill">HTML</span><span class="tool-pill">CSS</span><span class="tool-pill">JavaScript</span><span class="tool-pill">Chart.js</span></div>
+            </div>
+        </div>
+        <div class="work-card pa" onclick="openModal('investor_mom')">
+            <div class="card-thumb"><div class="card-thumb-placeholder" style="background:linear-gradient(135deg,#fef2ff,#d5a7d9)">📝</div></div>
+            <div class="card-meta">
+                <p class="card-category">Web Development · Investor Relations</p>
+                <h3 class="card-title">Investor MOM</h3>
+                <p class="card-desc">Meeting-minutes management module for investor relations — structured agendas, live action item assignment, due-date tracking, and one-click PDF export with letterhead. Replaced email chaos with an auditable record system.</p>
+                <div class="card-tools"><span class="tool-pill">HTML</span><span class="tool-pill">CSS</span><span class="tool-pill">JavaScript</span><span class="tool-pill">AI-Assisted Dev</span></div>
+            </div>
+        </div>
+        <div class="work-card ga" onclick="openModal('portfolio')">
+            <div class="card-thumb"><div class="card-thumb-placeholder" style="background:linear-gradient(135deg,#ffdde6,#f67499)">🌸</div></div>
+            <div class="card-meta">
+                <p class="card-category">Web Development · Personal Brand</p>
+                <h3 class="card-title">This Portfolio</h3>
+                <p class="card-desc">Custom SVG logo with hover animations, morphing blob shapes, scroll-triggered reveals, marquee strips — every pixel a decision. Zero templates. Built as a design case study in itself.</p>
+                <div class="card-tools"><span class="tool-pill">HTML</span><span class="tool-pill">CSS</span><span class="tool-pill">JavaScript</span><span class="tool-pill">SVG Animation</span></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- GRAPHIC -->
+    <div class="tab-pane" id="tab-graphic">
+        <div class="work-card featured" onclick="openModal('banners')">
+            <div class="card-thumb"><div class="card-thumb-placeholder" style="background:linear-gradient(135deg,#2d2d2d 0%,#f67499 60%,#ffdde6 100%)">📢</div></div>
+            <div class="card-meta">
+                <p class="card-category">Print & Digital · Brand Communication · Uno Minda</p>
+                <h3 class="card-title">Promotional Banners Across Plants</h3>
+                <p class="card-desc">A system of safety, motivational, and promotional banners deployed across multiple manufacturing plants. Bilingual layouts, high-contrast readability from 10 metres, large-format print specs — consistent brand voice at every factory entrance, corridor, and workstation.</p>
+                <div class="card-tools"><span class="tool-pill">Illustrator</span><span class="tool-pill">Photoshop</span><span class="tool-pill">Large Format Print</span><span class="tool-pill">Brand Guidelines</span></div>
+            </div>
+        </div>
+        <div class="work-card pa" onclick="openModal('stickers')">
+            <div class="card-thumb"><div class="card-thumb-placeholder" style="background:linear-gradient(135deg,#fef2ff,#d5a7d9); font-size:44px; letter-spacing:4px;">🌸✨🎨</div></div>
+            <div class="card-meta">
+                <p class="card-category">Illustration · Sticker Art · Personal</p>
+                <h3 class="card-title">Stickers & Art Series</h3>
+                <p class="card-desc">Character stickers, decorative art, and illustration series — anime-influenced linework meets pastel colour palettes. Designed for digital use and physical print: sticker sheets, phone cases, art prints.</p>
+                <div class="card-tools"><span class="tool-pill">Procreate</span><span class="tool-pill">Illustrator</span><span class="tool-pill">Digital Illustration</span></div>
+            </div>
+        </div>
+        <div class="work-card ga" onclick="openModal('social_kit')">
+            <div class="card-thumb"><div class="card-thumb-placeholder" style="background:linear-gradient(135deg,#f0f1f2,#c8cdd5)">📱</div></div>
+            <div class="card-meta">
+                <p class="card-category">Digital Design · Social Media</p>
+                <h3 class="card-title">Social Media Design Kits</h3>
+                <p class="card-desc">Reusable template libraries across Instagram, LinkedIn, and internal communications — built for speed, reuse, and brand consistency. Delivered as Figma component libraries and Canva Brand Kits.</p>
+                <div class="card-tools"><span class="tool-pill">Figma</span><span class="tool-pill">Canva Pro</span><span class="tool-pill">Motion Design</span></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- NZ SECTION -->
+<div class="nz-outer">
+    <div class="nz-inner">
+        <div class="nz-header">
+            <p class="eyebrow">✦ New Zealand Market &middot; Strategic Prep</p>
+            <h2>Build These Next.<br><em>Own the NZ Market.</em></h2>
+            <p>These are the design areas actively hiring in New Zealand right now — pulled from SEEK, Glassdoor, and LinkedIn NZ job listings. Adding 1–2 of these to your portfolio will make it speak directly to NZ employers and significantly increase your chances of landing interviews.</p>
+        </div>
+        <div class="nz-grid" id="nz-grid">
+            <div class="nz-card" data-delay="0">
+                <div class="nz-icon-row"><div class="nz-emoji">🏦</div><div class="nz-card-titles"><span class="nz-sector">Fintech · Banking</span><h4>Banking & Fintech UX</h4></div></div>
+                <p>Kiwibank, ANZ NZ, and BNZ are mid-digital-transformation and hiring UX designers for loan flows, digital wallets, and financial dashboards. Balancing trust, compliance, and clarity is the NZ bank brief — your enterprise UX experience maps perfectly.</p>
+                <p class="nz-suggest">💡 Build → A personal finance dashboard or loan application case study</p>
+                <div class="nz-tags"><span class="nz-tag">Finance Dashboard</span><span class="nz-tag">Loan Flow</span><span class="nz-tag">Accessibility</span></div>
+            </div>
+            <div class="nz-card c-purple" data-delay="100">
+                <div class="nz-icon-row"><div class="nz-emoji">🌿</div><div class="nz-card-titles"><span class="nz-sector">AgriTech · SaaS</span><h4>AgriTech SaaS Platform</h4></div></div>
+                <p>NZ agriculture is investing heavily in digital — farm management dashboards, soil data visualisation, livestock tracking. Companies like Figured and Ecotricity are growing fast. Your smart factory + data dashboard experience is directly transferable here.</p>
+                <p class="nz-suggest">💡 Build → A farm management dashboard with data viz</p>
+                <div class="nz-tags"><span class="nz-tag">Farm Dashboard</span><span class="nz-tag">Data Viz</span><span class="nz-tag">Field App</span></div>
+            </div>
+            <div class="nz-card c-green" data-delay="200">
+                <div class="nz-icon-row"><div class="nz-emoji">🏥</div><div class="nz-card-titles"><span class="nz-sector">HealthTech · Government</span><h4>Health & Govt Digital Services</h4></div></div>
+                <p>Health New Zealand (Te Whatu Ora) and government agencies are actively recruiting UX designers. Patient portals, appointment flows, and social service apps are priority — with a strong emphasis on inclusive design for Māori communities and WCAG accessibility.</p>
+                <p class="nz-suggest">💡 Build → A patient portal or appointment booking app with full accessibility documentation</p>
+                <div class="nz-tags"><span class="nz-tag">Patient Portal</span><span class="nz-tag">WCAG AA</span><span class="nz-tag">Inclusive Design</span></div>
+            </div>
+            <div class="nz-card c-blue" data-delay="300">
+                <div class="nz-icon-row"><div class="nz-emoji">🛒</div><div class="nz-card-titles"><span class="nz-sector">eCommerce · Retail</span><h4>eCommerce & Retail UX</h4></div></div>
+                <p>Kathmandu (KMD Brands), Webjet NZ, and Woolworths NZ are hiring for checkout flows, mobile shopping, and personalisation. eCommerce UX with measurable conversion impact is one of the most-requested skills on NZ job boards right now — and straightforward to build as a concept case study.</p>
+                <p class="nz-suggest">💡 Build → A checkout redesign case study with conversion rationale</p>
+                <div class="nz-tags"><span class="nz-tag">Checkout Redesign</span><span class="nz-tag">Conversion UX</span><span class="nz-tag">Mobile Shopping</span></div>
+            </div>
+            <div class="nz-card c-yellow" data-delay="400">
+                <div class="nz-icon-row"><div class="nz-emoji">🎮</div><div class="nz-card-titles"><span class="nz-sector">Gaming · Interactive</span><h4>Game UI Design</h4></div></div>
+                <p>Auckland's Blind Squirrel Games and a growing indie scene are hiring UI/UX designers with interactive design chops to build in-game HUDs and accessibility menus. This niche blends your art background with UX in a way few designers can offer — and it's genuinely underserved in NZ portfolios.</p>
+                <p class="nz-suggest">💡 Build → A game HUD concept that shows UI design + interaction states</p>
+                <div class="nz-tags"><span class="nz-tag">Game HUD</span><span class="nz-tag">Interactive States</span><span class="nz-tag">Dark UI</span></div>
+            </div>
+            <div class="nz-card c-purple" data-delay="500">
+                <div class="nz-icon-row"><div class="nz-emoji">🧩</div><div class="nz-card-titles"><span class="nz-sector">Design Systems · Enterprise</span><h4>Design System</h4></div></div>
+                <p>Datacom, Spark, and Fletcher Building are investing in internal design systems. A component library built and documented in Figma is one of the highest-value portfolio signals in NZ — it shows maturity, systems thinking, and the ability to work at scale with engineering teams.</p>
+                <p class="nz-suggest">💡 Build → A Figma component library with token documentation for your existing work</p>
+                <div class="nz-tags"><span class="nz-tag">Component Library</span><span class="nz-tag">Figma Variables</span><span class="nz-tag">Token Docs</span></div>
+            </div>
+            <div class="nz-card c-green" data-delay="600">
+                <div class="nz-icon-row"><div class="nz-emoji">✈️</div><div class="nz-card-titles"><span class="nz-sector">Travel · Tourism Tech</span><h4>Travel & Tourism Platform</h4></div></div>
+                <p>Tourism is NZ's largest export industry. Webjet Group NZ, Tourism Holdings, and i-SITE operators are investing in digital experiences. A travel booking or itinerary planning case study would resonate deeply — and shows you understand the NZ market at its most important economic level.</p>
+                <p class="nz-suggest">💡 Build → A travel itinerary planner or booking flow for a NZ destination</p>
+                <div class="nz-tags"><span class="nz-tag">Booking Flow</span><span class="nz-tag">Itinerary Planner</span><span class="nz-tag">Mobile First</span></div>
+            </div>
+            <div class="nz-card c-blue" data-delay="700">
+                <div class="nz-icon-row"><div class="nz-emoji">🐾</div><div class="nz-card-titles"><span class="nz-sector">VetTech · SaaS</span><h4>VetTech / PetCare SaaS</h4></div></div>
+                <p>ezyVet — a globally used veterinary practice management platform built in Wellington — is actively hiring UX designers. A niche that most designers overlook, yet one with strong international reach from NZ. Your SaaS dashboard experience from Uno Minda translates directly here.</p>
+                <p class="nz-suggest">💡 Build → A clinic booking or patient record UX for a vet practice</p>
+                <div class="nz-tags"><span class="nz-tag">Clinic Booking</span><span class="nz-tag">Patient Records</span><span class="nz-tag">SaaS</span></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+</body>
+</html>
